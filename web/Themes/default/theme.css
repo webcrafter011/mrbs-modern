@@ -1,0 +1,571 @@
+/*
+  Modern MRBS Theme - Clean, contemporary styling
+*/
+
+/* ============ GLOBAL ENHANCEMENTS ============ */
+
+body {
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Smoother transitions everywhere */
+a, input, select, button, textarea {
+  transition: all 0.15s ease;
+}
+
+/* Modern link style - no bold */
+a:link, a:visited {
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+/* ============ BANNER / HEADER ============ */
+
+.banner {
+  padding: 0 2rem !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  position: relative;
+  align-items: center;
+  border: none !important;
+}
+
+.banner .company {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.banner nav a,
+nav.logon input,
+nav.logon span {
+  border-radius: 6px !important;
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 0.4rem 0.85rem !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.banner nav a:hover,
+nav.logon input:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none;
+}
+
+/* Notification badge */
+nav.logon a.notification {
+  background-color: rgba(255, 255, 255, 0.15);
+  font-weight: 600;
+  font-size: 0.8rem;
+  min-width: 1.5rem;
+  text-align: center;
+  border-radius: 9999px !important;
+  padding: 0.25rem 0.6rem !important;
+}
+
+.banner a.attention {
+  background-color: #f59e0b !important;
+  color: #fff !important;
+  animation: pulse-badge 2s ease-in-out infinite;
+}
+
+@keyframes pulse-badge {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ============ CONTENT AREA ============ */
+
+.contents {
+  padding: 1rem 2rem 2rem !important;
+}
+
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1e293b;
+}
+
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #334155;
+}
+
+h2.date {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* ============ NAVIGATION BUTTONS (Day/Week/Month/Year + Arrows) ============ */
+
+nav.view a, nav.arrow a {
+  background: #ffffff !important;
+  color: #475569 !important;
+  border: 1px solid #e2e8f0 !important;
+  border-right: 1px solid #e2e8f0 !important;
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 2em !important;
+  padding: 0.3em 0.8em !important;
+  transition: all 0.15s ease;
+}
+
+nav.view a:first-child, nav.arrow a:first-child {
+  border-top-left-radius: 8px !important;
+  border-bottom-left-radius: 8px !important;
+}
+
+nav.view a:last-child, nav.arrow a:last-child {
+  border-top-right-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+}
+
+nav.view a:hover, nav.view a:focus,
+nav.arrow a:hover, nav.arrow a:focus {
+  background: #f1f5f9 !important;
+  color: #4f46e5 !important;
+  box-shadow: none !important;
+  text-decoration: none;
+}
+
+nav a.selected,
+nav.view a.selected {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+  border-color: #4f46e5 !important;
+  box-shadow: 0 1px 3px rgba(79, 70, 229, 0.3) !important;
+}
+
+/* ============ MAIN TABLE (Calendar Grid) ============ */
+
+table.dwm_main {
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e2e8f0 !important;
+}
+
+.dwm_main thead th,
+.dwm_main tfoot th {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.5em 0.4em !important;
+  color: #475569;
+  background-color: #f8fafc !important;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.dwm_main thead tr:last-child th {
+  border-bottom: 2px solid #6366f1 !important;
+}
+
+.dwm_main tfoot tr:first-child th {
+  border-top: 2px solid #6366f1 !important;
+}
+
+/* Table row hover */
+.dwm_main tbody tr:hover td.new {
+  background-color: #eef2ff !important;
+}
+
+/* ============ BOOKING CELLS ============ */
+
+.dwm_main .booked a {
+  border-radius: 4px;
+  margin: 1px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-bottom: none !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.dwm_main .booked a:hover {
+  opacity: 0.9;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-decoration: none;
+}
+
+/* ============ COLOR KEY ============ */
+
+.color_key > div {
+  border-radius: 8px !important;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 0.5em 0.6em !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.color_key {
+  gap: 8px !important;
+}
+
+/* ============ ADMIN / DATA TABLES ============ */
+
+.admin_table th,
+table.dataTable thead .sorting,
+table.dataTable thead .sorting_asc,
+table.dataTable thead .sorting_desc,
+table.dataTable thead tr > .dtfc-fixed-left,
+table.dataTable thead tr > .dtfc-fixed-right {
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.6em 0.8em !important;
+}
+
+table.display tbody tr:nth-child(2n) {
+  background-color: #ffffff;
+}
+
+table.display tbody tr:nth-child(2n+1) {
+  background-color: #f8fafc;
+}
+
+table.display tbody tr:hover {
+  background-color: #eef2ff !important;
+}
+
+table.dataTable.display tbody tr.odd {
+  background-color: #f8fafc !important;
+}
+
+table.dataTable.display tbody tr.even {
+  background-color: #ffffff !important;
+}
+
+table.dataTable.display tbody tr:hover {
+  background-color: #eef2ff !important;
+}
+
+table.dataTable.display tbody tr.odd > .sorting_1,
+table.dataTable.order-column.stripe tbody tr.odd > .sorting_1 {
+  background-color: #f0f4ff !important;
+}
+
+table.dataTable.display tbody tr.even > .sorting_1,
+table.dataTable.order-column.stripe tbody tr.even > .sorting_1 {
+  background-color: #f8faff !important;
+}
+
+/* ============ FORMS ============ */
+
+.standard fieldset {
+  border-radius: 10px !important;
+}
+
+fieldset.admin {
+  border-radius: 10px !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  background: #ffffff;
+  padding: 1.5em !important;
+}
+
+legend {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.standard fieldset > div > label {
+  font-weight: 600;
+  color: #475569;
+  font-size: 0.875rem;
+}
+
+/* Modern input styling */
+.standard input[type="text"],
+.standard input[type="email"],
+.standard input[type="password"],
+.standard input[type="search"],
+.standard input[type="url"],
+.standard input[type="number"],
+.standard textarea,
+.standard select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="url"],
+input[type="number"],
+textarea,
+select {
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  padding: 0.45em 0.75em !important;
+  font-size: 0.875rem;
+  background: #ffffff;
+  color: #1a1d23;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+
+.standard input[type="text"]:focus,
+.standard input[type="email"]:focus,
+.standard input[type="password"]:focus,
+.standard input[type="search"]:focus,
+.standard input[type="url"]:focus,
+.standard input[type="number"]:focus,
+.standard textarea:focus,
+.standard select:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Modern buttons */
+input[type="submit"],
+input[type="button"],
+button:not(.image) {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 0.5em 1.2em !important;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.2);
+}
+
+input[type="submit"]:hover,
+input[type="button"]:hover,
+button:not(.image):hover {
+  background: #4338ca !important;
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.3);
+  transform: translateY(-1px);
+}
+
+input[type="submit"]:active,
+input[type="button"]:active,
+button:not(.image):active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(79, 70, 229, 0.2);
+}
+
+/* Secondary / link-style buttons - keep banner login looking right */
+nav.logon input[type="submit"] {
+  background: transparent !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  padding: 0.3rem 0.75rem !important;
+}
+
+nav.logon input[type="submit"]:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  transform: none;
+}
+
+/* Header search input */
+header input[type="search"] {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  padding: 0.35em 0.75em !important;
+}
+
+header input[type="search"]:focus {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1) !important;
+}
+
+header input[type="search"]::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============ DATE NAVIGATION ============ */
+
+.date_nav {
+  font-weight: 600;
+}
+
+.date_before::before {
+  content: '\2190\0000a0' !important;
+}
+
+.date_after::after {
+  content: '\0000a0\2192' !important;
+}
+
+/* ============ MINI CALENDARS ============ */
+
+.flatpickr-calendar {
+  border-radius: 10px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  border: 1px solid #e2e8f0 !important;
+  overflow: hidden;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+  border-radius: 8px !important;
+}
+
+.flatpickr-day:hover {
+  border-radius: 8px !important;
+}
+
+/* ============ HELP / FAQ ============ */
+
+.site_faq dt {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* ============ REPORT / SEARCH ============ */
+
+.report h2, .search h2 {
+  border-bottom: 2px solid #6366f1;
+  padding-bottom: 0.4em;
+}
+
+/* ============ VIEW ENTRY ============ */
+
+.view_entry #entry td:first-child {
+  color: #475569;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+div#view_entry_nav > div > div {
+  padding: 0.5em 0.8em;
+}
+
+/* ============ PENDING APPROVALS ============ */
+
+.series_header {
+  border-radius: 6px;
+}
+
+/* ============ SELECT2 DROPDOWN OVERRIDES ============ */
+
+.select2-container--default .select2-selection--single {
+  border-radius: 8px !important;
+  border-color: #d1d5db !important;
+  height: 2.2em !important;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background-color: #6366f1 !important;
+}
+
+/* ============ SCROLLBAR STYLING ============ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* ============ DELETE CONFIRMATION ============ */
+
+#del_room_confirm input[type="submit"] {
+  font-size: 1rem !important;
+}
+
+/* ============ CHECKBOX & RADIO ============ */
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #6366f1;
+}
+
+/* ============ TABLE CONTAINER ============ */
+
+.table_container {
+  border-radius: 10px;
+  overflow: auto;
+}
+
+/* ============ RESPONSIVE TWEAKS ============ */
+
+@media (max-width: 30rem) {
+  .banner {
+    padding: 0 1rem !important;
+  }
+
+  .contents {
+    padding: 0.75rem 1rem 1.5rem !important;
+  }
+
+  nav.view a, nav.arrow a {
+    font-size: 0.8rem !important;
+    padding: 0.25em 0.5em !important;
+  }
+}
+
+/* ============ MONTH VIEW CELLS ============ */
+
+div.cell_container {
+  border-radius: 0;
+}
+
+#month_main div.cell_header a.monthday {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.booking_list a {
+  font-weight: 500;
+}
+
+/* ============ SUBTLE ANIMATIONS ============ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .dwm_main .booked a {
+    transition: box-shadow 0.15s ease, opacity 0.15s ease;
+  }
+
+  nav.view a, nav.arrow a {
+    transition: all 0.15s ease;
+  }
+
+  .color_key > div {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .color_key > div:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+}

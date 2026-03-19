@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -n \"$color_types\\\\|color_type\" /d/mrbs-code/web/css/mrbs.css.php)"
+    ]
+  }
+}
